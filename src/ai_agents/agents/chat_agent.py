@@ -16,7 +16,7 @@ class ChatAgent:
 
     def __init__(self, config: AgentConfig):
         self.config = config
-        self.model = OpenAIModel(config.default_model, api_key=config.openai_api_key)
+        self.model = OpenAIModel("gpt-5.4", api_key=config.openai_api_key)
         self.agent = Agent(
             model=self.model,
             system_prompt="You are a helpful AI assistant. Provide clear, concise, and accurate responses.",

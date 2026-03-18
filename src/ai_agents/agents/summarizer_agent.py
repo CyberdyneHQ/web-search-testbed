@@ -4,7 +4,7 @@ import logging
 from typing import Optional
 
 from pydantic_ai import Agent
-from pydantic_ai.models.openai import OpenAIModel
+from pydantic_ai.models.gemini import GeminiModel
 
 from ai_agents.models import AgentConfig
 
@@ -16,7 +16,7 @@ class SummarizerAgent:
 
     def __init__(self, config: AgentConfig):
         self.config = config
-        self.model = OpenAIModel("gpt-4", api_key=config.openai_api_key)
+        self.model = GeminiModel("gemini-2.5-pro", api_key=config.openai_api_key)
         self.agent = Agent(
             model=self.model,
             system_prompt="You are an expert at creating concise, informative summaries. Focus on key points and maintain clarity.",
