@@ -18,7 +18,7 @@ class ChatAgent:
         self.config = config
         self.model = OpenAIModel(config.default_model, api_key=config.openai_api_key)
         self.agent = Agent(
-            model=self.model,
+            model="gpt-5.4-mini",
             system_prompt="You are a helpful AI assistant. Provide clear, concise, and accurate responses.",
         )
         self.conversation_history: list[ChatMessage] = []
