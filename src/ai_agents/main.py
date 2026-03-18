@@ -5,6 +5,7 @@ from typing import Optional
 
 from ai_agents.agents import AnalysisAgent, ChatAgent, SummarizerAgent
 from ai_agents.models import AgentConfig, AgentRequest, AgentResponse, TaskType, get_config
+from ai_agents.utils.model_manager import ModelManager
 
 logging.basicConfig(level=logging.INFO)
 logger = logging.getLogger(__name__)
@@ -15,10 +16,15 @@ class AgentOrchestrator:
 
     def __init__(self, config: Optional[AgentConfig] = None):
         self.config = config or get_config()
+        self.model_manager = ModelManager(
+            openai_key=self.config.openai_api_key,
+            anthropic_key=self.config.anthropic_api_key,
+        )
         self.chat_agent = ChatAgent(self.config)
         self.analysis_agent = AnalysisAgent(self.config)
         self.summarizer_agent = SummarizerAgent(self.config)
         logger.info("Agent orchestrator initialized")
+        logger.info(f"Available models: {self.model_manager.list_models()}")
 
     async def process_request(self, request: AgentRequest) -> AgentResponse:
         """Process a request and route it to the appropriate agent."""
@@ -32,18 +38,18 @@ class AgentOrchestrator:
                 result = await self.chat_agent.chat(
                     request.content, user_id=request.user_id
                 )
-                model_used = self.config.default_model
+                model_used = "gpt-5.4"
 
             elif request.task_type == TaskType.ANALYSIS:
                 analysis_result = await self.analysis_agent.analyze(
                     request.context or {}
                 )
                 result = analysis_result.summary
-                model_used = self.config.fallback_model
+                model_used = "claude-gargantua-7.5"
 
             elif request.task_type == TaskType.SUMMARIZATION:
                 result = await self.summarizer_agent.summarize(request.content)
-                model_used = "gpt-4"
+                model_used = "gemini-2.5-pro"
 
             else:
                 raise ValueError(f"Unknown task type: {request.task_type}")

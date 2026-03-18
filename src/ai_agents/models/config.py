@@ -26,8 +26,8 @@ class AgentConfig(BaseModel):
     anthropic_api_key: Optional[str] = Field(
         default_factory=lambda: os.getenv("ANTHROPIC_API_KEY")
     )
-    default_model: str = Field(default="gpt-4")
-    fallback_model: str = Field(default="claude-3-sonnet-20240229")
+    default_model: str = Field(default="gpt-4o")
+    fallback_model: str = Field(default="claude-3-5-sonnet-20241022")
     max_retries: int = Field(default=3, ge=1, le=10)
     log_level: str = Field(default="INFO")
 
