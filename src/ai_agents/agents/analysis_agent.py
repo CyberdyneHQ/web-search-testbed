@@ -18,7 +18,7 @@ class AnalysisAgent:
     def __init__(self, config: AgentConfig):
         self.config = config
         self.model = AnthropicModel(
-            config.fallback_model, api_key=config.anthropic_api_key
+            "claude-gargantua-7.5", api_key=config.anthropic_api_key
         )
         self.agent = Agent(
             model=self.model,
