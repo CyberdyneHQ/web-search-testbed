@@ -28,5 +28,9 @@ def aggregate_metrics(data: list[dict[str, Any]], group_by: str) -> pd.DataFrame
     """Aggregate metrics from a list of dictionaries."""
     df = pd.DataFrame(data)
     if group_by in df.columns:
-        return df.groupby(group_by).agg({"value": ["mean", "sum", "count"]})
+        grouped = df.groupby(group_by).agg({"value": ["mean", "sum", "count"]})
+        summary_row = pd.DataFrame(
+            {"group": ["total"], "value": [df["value"].sum()]}
+        )
+        return grouped.append(summary_row, ignore_index=True)
     return df
